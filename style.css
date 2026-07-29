@@ -1,0 +1,230 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    display: flex;
+    height: 100vh;
+    background-color: #f8f9fa;
+}
+
+.sidebar {
+    width: 350px;
+    background: #ffffff;
+    padding: 20px;
+    border-right: 1px solid #e0e0e0;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+    z-index: 10;
+}
+
+.sidebar h2 {
+    margin-top: 0;
+    color: #333;
+}
+
+.sidebar p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+    margin-bottom: 25px;
+}
+
+.add-btn {
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s;
+    color: white;
+}
+
+.small-btn { background: #4dabf7; }
+.small-btn:hover { background: #3bc9db; }
+.medium-btn { background: #37b24d; }
+.medium-btn:hover { background: #40c057; }
+.large-btn { background: #f06595; }
+.large-btn:hover { background: #fcc419; }
+
+.alignment-controls {
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.tool-btn {
+    background: #e9ecef;
+    border: 1px solid #ced4da;
+    padding: 8px;
+    border-radius: 5px;
+    cursor: pointer;
+    color: #495057;
+    font-size: 13px;
+    transition: background 0.2s;
+}
+
+.tool-btn:hover { background: #dee2e6; }
+
+.output-section {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.generate-btn {
+    background: #6741d9;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+
+.generate-btn:hover {
+    background: #7950f2;
+}
+
+.hint {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 5px;
+}
+
+textarea#output-prompt {
+    flex: 1;
+    resize: none;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-family: monospace;
+    font-size: 12px;
+    background: #f1f3f5;
+}
+
+.canvas {
+    flex: 1;
+    position: relative;
+    background: #e9ecef;
+    overflow: hidden;
+    background-image: radial-gradient(#ced4da 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.canvas-hint {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #adb5bd;
+    font-size: 24px;
+    font-weight: bold;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Draggable Boxes */
+.box {
+    position: absolute;
+    background: white;
+    border: 2px solid #ccc;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: border-color 0.2s;
+    resize: both;
+    overflow: auto;
+    min-width: 100px;
+    min-height: 100px;
+}
+
+.box:hover {
+    border-color: #6741d9;
+}
+
+.box.small { width: 150px; height: 150px; }
+.box.medium { width: 250px; height: 200px; }
+.box.large { width: 400px; height: 300px; }
+
+.drag-handle {
+    background: #f8f9fa;
+    padding: 8px 10px;
+    cursor: grab;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    border-radius: 4px 4px 0 0;
+    font-weight: bold;
+    font-size: 12px;
+    user-select: none;
+}
+
+.drag-handle:active {
+    cursor: grabbing;
+}
+
+.box-actions {
+    display: flex;
+    gap: 5px;
+}
+
+.duplicate-btn {
+    background: #4dabf7;
+    border: none;
+    color: white;
+    border-radius: 3px;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+}
+
+.duplicate-btn:hover {
+    background: #3bc9db;
+}
+
+.delete-btn {
+    background: #ff6b6b;
+    border: none;
+    color: white;
+    border-radius: 3px;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+}
+
+.delete-btn:hover {
+    background: #fa5252;
+}
+
+.box textarea.box-info {
+    flex: 1;
+    border: none;
+    resize: none;
+    padding: 10px;
+    font-size: 13px;
+    outline: none;
+    background: transparent;
+}

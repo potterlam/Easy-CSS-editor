@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Easy CSS Editor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="sidebar">
+        <h2>Easy CSS Editor</h2>
+        <p>為不懂程式碼的使用者設計的視覺化佈局工具。點擊下方按鈕新增區塊，隨意拖曳配置，並輸入該區塊所需的資料集或內容。</p>
+        
+        <div class="controls">
+            <button id="add-small" class="add-btn small-btn">➕ 新增小區塊</button>
+            <button id="add-medium" class="add-btn medium-btn">➕ 新增中區塊</button>
+            <button id="add-large" class="add-btn large-btn">➕ 新增大區塊</button>
+        </div>
+
+        <div class="controls alignment-controls">
+            <p class="hint">對齊與輔助工具：</p>
+            <button id="snap-grid" class="tool-btn">🧲 貼齊網格 (Snap to Grid)</button>
+            <button id="align-left" class="tool-btn">⬅️ 所有區塊靠左對齊</button>
+            <button id="align-top" class="tool-btn">⬆️ 所有區塊靠上對齊</button>
+        </div>
+
+        <div class="output-section">
+            <button id="generate-prompt" class="generate-btn">✨ 產生 AI 設計提示詞 (Prompt)</button>
+            <p class="hint">產生能夠讓 AI 根據您的佈局進行後續 CSS 設計的格式：</p>
+            <textarea id="output-prompt" placeholder="AI Prompt 將在這裡產生..." readonly></textarea>
+        </div>
+    </div>
+    
+    <div class="canvas" id="canvas">
+        <div class="canvas-hint">請在此處拖曳您的區塊來進行佈局...</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
